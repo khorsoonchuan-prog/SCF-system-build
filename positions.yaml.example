@@ -1,0 +1,36 @@
+# Manual portfolio fallback (used when IBKR_ENABLED=false or ib_insync fails).
+# Copy to positions.yaml and keep it current — the risk gate reads it every run.
+account:
+  nav: 100000            # account net asset value, USD
+  currency: USD
+
+positions: []
+  # Example entries (replace the [] above with a list):
+  # - symbol: NVDA
+  #   type: stock          # stock | option
+  #   direction: long      # long | short
+  #   qty: 50
+  #   entry_price: 118.40
+  #   thesis: "AI capex supercycle"
+  #   signal_category: "technical+fundamental"
+  #
+  # - symbol: ZSL
+  #   type: stock
+  #   direction: short
+  #   qty: 400
+  #   entry_price: 31.20
+  #   thesis: "Decay short — harvest 2x inverse silver drag"
+  #   signal_category: "decay"
+  #
+  # - symbol: NVDA
+  #   type: option
+  #   direction: long
+  #   qty: 2                       # contracts
+  #   entry_price: 6.50            # per share premium paid
+  #   premium_at_risk: 1300        # total premium at risk, USD
+  #   expiry: 2026-08-21
+  #   strike: 150
+  #   right: C
+  #   thesis: "Earnings play, defined risk"
+  #   earnings_play: true
+

@@ -1,0 +1,57 @@
+name: SCF Command briefing
+
+on:
+  schedule:
+    # GitHub cron is UTC. 08:00 SGT = 00:00 UTC (Tue–Sat SGT ↔ Tue–Sat UTC dates
+    # align at midnight); 21:00 SGT = 13:00 UTC (same weekday).
+    - cron: "0 0 * * 2-6"    # AM post-close digest, 8:00 SGT Tue–Sat
+    - cron: "0 13 * * 1-5"   # PM pre-market briefing, 21:00 SGT Mon–Fri
+  workflow_dispatch:
+    inputs:
+      run_type:
+        description: "am | pm | auto"
+        default: "auto"
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Restore SQLite history
+        uses: actions/cache@v4
+        with:
+          path: data/scf.db
+          key: scf-db-${{ github.run_id }}
+          restore-keys: scf-db-
+
+      - name: Run briefing
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-5' }}
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          EDGAR_USER_AGENT: ${{ secrets.EDGAR_USER_AGENT }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python run_briefing.py --run-type "${{ github.event.inputs.run_type || 'auto' }}"
+
+      - name: Upload briefing artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: briefing-${{ github.run_id }}
+          path: briefings/*.md
+          if-no-files-found: warn
+          retention-days: 30

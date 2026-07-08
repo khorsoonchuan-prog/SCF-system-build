@@ -1,0 +1,107 @@
+# =====================================================================
+# SCF Command watchlist.
+#   tier: core    -> full analysis every run (technicals, fundamentals,
+#                    options, news, ideas)
+#   tier: monitor -> news + >3% price-move alerts only
+#   thesis:       -> one-line standing view; news synthesis evaluates
+#                    headlines against it and flags narrative shifts
+#   tags:         -> saas (Rule of 40), biotech (catalyst calendar),
+#                    crypto, index, volatility
+#   leverage/underlying -> for 2x/3x & inverse products, feeds the
+#                    decay scanner (Module 4)
+# =====================================================================
+
+tickers:
+  # --- Indices / ETFs ---
+  - {symbol: SPY,  sector: index, tier: core, tags: [index]}
+  - {symbol: QQQ,  sector: index, tier: core, tags: [index]}
+  - {symbol: DIA,  sector: index, tier: monitor, tags: [index]}
+  - {symbol: IWM,  sector: index, tier: monitor, tags: [index]}
+
+  # --- Volatility ---
+  - {symbol: UVXY, sector: volatility, tier: core, tags: [volatility], leverage: 1.5, underlying: "^VIX",
+     thesis: "Structural decay short candidate when VIX term structure is in steep contango"}
+  - {symbol: "^VIX",   sector: volatility, tier: core, tags: [volatility, no_trade]}
+  - {symbol: "^VIX9D", sector: volatility, tier: core, tags: [volatility, no_trade]}
+  - {symbol: "^VIX3M", sector: volatility, tier: core, tags: [volatility, no_trade]}
+
+  # --- Semiconductors ---
+  - {symbol: NVDA, sector: semis, tier: core, thesis: "AI capex supercycle intact; watch hyperscaler capex guidance"}
+  - {symbol: AMD,  sector: semis, tier: core}
+  - {symbol: AVGO, sector: semis, tier: core}
+  - {symbol: TSM,  sector: semis, tier: core}
+  - {symbol: MU,   sector: semis, tier: monitor}
+  - {symbol: SMCI, sector: semis, tier: monitor}
+  - {symbol: ASML, sector: semis, tier: monitor}
+  - {symbol: SOXX, sector: semis, tier: core, tags: [index]}
+  - {symbol: SOXL, sector: semis, tier: core, leverage: 3,  underlying: SOXX}
+  - {symbol: SOXS, sector: semis, tier: core, leverage: -3, underlying: SOXX,
+     thesis: "Inverse 3x semis — decay short candidate in high-vol chop"}
+
+  # --- AI / infra (slots; add names here) ---
+  - {symbol: CRBS, sector: ai_infra, tier: monitor, thesis: "Cerebras tracker — watch lockup expiry + hyperscaler design wins"}
+  - {symbol: BE,   sector: ai_infra, tier: monitor, thesis: "Bloom Energy — datacenter power demand play"}
+
+  # --- SaaS / software ---
+  - {symbol: CRM,  sector: saas, tier: monitor, tags: [saas]}
+  - {symbol: NOW,  sector: saas, tier: monitor, tags: [saas]}
+  - {symbol: DDOG, sector: saas, tier: core, tags: [saas]}
+  - {symbol: SNOW, sector: saas, tier: core, tags: [saas]}
+  - {symbol: MDB,  sector: saas, tier: monitor, tags: [saas]}
+  - {symbol: NET,  sector: saas, tier: monitor, tags: [saas]}
+  - {symbol: PLTR, sector: saas, tier: core, tags: [saas]}
+
+  # --- Fintech ---
+  - {symbol: SQ,   sector: fintech, tier: monitor}
+  - {symbol: PYPL, sector: fintech, tier: monitor}
+  - {symbol: COIN, sector: fintech, tier: core, tags: [crypto]}
+  - {symbol: HOOD, sector: fintech, tier: core}
+  - {symbol: SOFI, sector: fintech, tier: monitor}
+
+  # --- Healthcare / biotech ---
+  - {symbol: XBI,  sector: biotech, tier: core, tags: [index]}
+  - {symbol: LLY,  sector: healthcare, tier: core}
+  - {symbol: NVO,  sector: healthcare, tier: monitor}
+  - {symbol: ABVX, sector: biotech, tier: core, tags: [biotech],
+     thesis: "Catalyst-driven: track trial readouts / PDUFA dates, cash runway"}
+
+  # --- Financials ---
+  - {symbol: JPM,  sector: financials, tier: monitor}
+  - {symbol: GS,   sector: financials, tier: monitor}
+  - {symbol: XLF,  sector: financials, tier: monitor, tags: [index]}
+
+  # --- Energy ---
+  - {symbol: XLE,  sector: energy, tier: monitor, tags: [index]}
+  - {symbol: USO,  sector: energy, tier: core, tags: [futures_proxy]}
+  - {symbol: SCO,  sector: energy, tier: core, leverage: -2, underlying: USO,
+     thesis: "Inverse 2x crude — decay short candidate when crude realized vol elevated"}
+
+  # --- Materials / miners ---
+  - {symbol: GLD,  sector: metals, tier: core, tags: [futures_proxy]}
+  - {symbol: SLV,  sector: metals, tier: core, tags: [futures_proxy]}
+  - {symbol: GDX,  sector: metals, tier: monitor}
+  - {symbol: SIL,  sector: metals, tier: monitor}
+  - {symbol: ZSL,  sector: metals, tier: core, leverage: -2, underlying: SLV,
+     thesis: "Inverse 2x silver — standing decay short edge when silver vol is hot"}
+
+  # --- Industrials / defense ---
+  - {symbol: XLI,  sector: industrials, tier: monitor, tags: [index]}
+  - {symbol: LMT,  sector: industrials, tier: monitor}
+  - {symbol: RTX,  sector: industrials, tier: monitor}
+
+  # --- Consumer discretionary ---
+  - {symbol: AMZN, sector: consumer, tier: core}
+  - {symbol: XLY,  sector: consumer, tier: monitor, tags: [index]}
+  - {symbol: EXPE, sector: consumer, tier: monitor}
+
+  # --- Uranium / nuclear ---
+  - {symbol: URA,  sector: uranium, tier: monitor, tags: [index]}
+  - {symbol: CCJ,  sector: uranium, tier: monitor}
+  - {symbol: OKLO, sector: uranium, tier: monitor}
+
+  # --- Crypto ---
+  - {symbol: BTC-USD, sector: crypto, tier: core, tags: [crypto]}
+  - {symbol: ETH-USD, sector: crypto, tier: core, tags: [crypto]}
+  - {symbol: MSTR, sector: crypto, tier: core, tags: [crypto],
+     thesis: "Leveraged BTC proxy; premium-to-NAV is the swing variable"}
+  - {symbol: IBIT, sector: crypto, tier: monitor, tags: [crypto]}

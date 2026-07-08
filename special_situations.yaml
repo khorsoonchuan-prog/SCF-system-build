@@ -1,0 +1,23 @@
+# Module 8 — Special situations tracker.
+# Each entry: thesis, key dates (countdown alerts fire at T-14 / T-7 / T-3 / T-1),
+# and a kill condition. Edit freely.
+situations:
+  - name: "SATS NAV arbitrage"
+    ticker: SATS
+    thesis: "Sum-of-parts / NAV discount play; spectrum value not reflected in EV"
+    kill_condition: "Discount closes below 10% or financing risk resurfaces"
+    key_dates: []
+      # - {date: 2026-08-15, label: "Expected spectrum decision"}
+
+  - name: "CRBS lockup expiry"
+    ticker: CRBS
+    thesis: "Post-IPO lockup supply overhang — fade rallies into expiry"
+    kill_condition: "Lockup passes without supply pressure / new anchor buyer"
+    key_dates: []
+      # - {date: 2026-07-30, label: "Lockup expiry"}
+
+  - name: "Deep-ITM 2x single-stock ETF structural decay"
+    ticker: null
+    thesis: "2x single-stock products with deep-ITM call overlays underperform stated leverage"
+    kill_condition: "Issuer restructures the product / borrow becomes unavailable"
+    key_dates: []

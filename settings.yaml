@@ -1,0 +1,28 @@
+# Risk gate & engine parameters (Module 7 reads these every run).
+risk:
+  max_open_theses: 5            # hard cap on concurrent open theses
+  max_position_pct: 10.0        # no single position >10% NAV at entry
+  earnings_blackout_days: 5     # no new position within N days of earnings
+                                # unless tagged earnings_play w/ defined risk
+  max_options_premium_pct: 15.0 # total options premium at risk < 15% NAV
+  drawdown_flag_pct: 20.0       # flag positions down >20% from entry
+  risk_per_trade_pct: 1.0       # % of NAV risked per idea (sizes suggestions)
+
+ideas:
+  max_per_briefing: 3
+  min_reward_risk: 2.0
+
+decay:
+  hot_vol_threshold: 0.40       # annualized realized vol above this = "hot"
+  min_abs_leverage: 2           # products with |leverage| >= this are scanned
+
+movers:
+  min_abs_move_pct: 3.0         # watchlist movers section threshold
+
+news:
+  lookback_hours: 12
+  max_headlines_per_ticker: 6
+
+tracked_funds:                  # 13F watch — CIK numbers of funds to track
+  # - {name: "Berkshire Hathaway", cik: 1067983}
+  # - {name: "Scion Asset Management", cik: 1649339}

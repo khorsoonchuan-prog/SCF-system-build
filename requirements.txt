@@ -1,0 +1,16 @@
+# SCF Command — pinned dependencies (Python 3.11+)
+pandas==3.0.3
+numpy==2.4.6
+requests==2.34.2
+python-dotenv==1.2.2
+PyYAML==6.0.3
+feedparser==6.0.12
+yfinance==1.5.1
+anthropic==0.116.0
+
+# Optional: IBKR portfolio sync (requires a running TWS/IB Gateway).
+# Uncomment to enable; positions.yaml is used as fallback either way.
+# ib_insync==0.9.86
+
+# Dev / test
+pytest==9.1.1

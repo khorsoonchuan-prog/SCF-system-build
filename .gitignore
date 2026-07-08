@@ -1,0 +1,12 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.db
+data/*.json
+briefings/*.md
+!briefings/.gitkeep
+!data/.gitkeep
+positions.yaml
